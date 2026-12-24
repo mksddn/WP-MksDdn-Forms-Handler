@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MksDdn Forms Handler 2.7.0\n"
+"Project-Id-Version: MksDdn Forms Handler 2.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trunk\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1707,4 +1707,16 @@ msgstr ""
 
 #: templates/form-settings-meta-box.php:423
 msgid "Detect bot patterns such as random Latin-only names and selecting all checkbox options at once."
+msgstr ""
+
+#: templates/form-settings-meta-box.php:72
+msgid "Enable custom template for Email notifications"
+msgstr ""
+
+#: templates/form-settings-meta-box.php:76
+msgid "Email Template"
+msgstr ""
+
+#: templates/form-settings-meta-box.php:80
+msgid "Custom template for Email notifications. Use placeholders:"
 msgstr ""

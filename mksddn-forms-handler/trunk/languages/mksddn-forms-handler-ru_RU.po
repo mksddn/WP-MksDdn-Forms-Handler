@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MksDdn Forms Handler 2.7.0\n"
+"Project-Id-Version: MksDdn Forms Handler 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: mksddn\n"
 "Language-Team: Russian\n"
@@ -1564,3 +1564,15 @@ msgstr "Вкл."
 #: templates/form-settings-meta-box.php:421
 msgid "Off"
 msgstr "Выкл."
+
+#: templates/form-settings-meta-box.php:72
+msgid "Enable custom template for Email notifications"
+msgstr "Включить собственный шаблон для уведомлений по электронной почте"
+
+#: templates/form-settings-meta-box.php:76
+msgid "Email Template"
+msgstr "Шаблон письма"
+
+#: templates/form-settings-meta-box.php:80
+msgid "Custom template for Email notifications. Use placeholders:"
+msgstr "Шаблон уведомления по электронной почте. Используйте плейсхолдеры:"
