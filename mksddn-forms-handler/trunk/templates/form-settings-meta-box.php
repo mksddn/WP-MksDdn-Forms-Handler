@@ -61,6 +61,35 @@
                     <input type="text" name="subject" id="subject" value="<?php echo esc_attr($subject); ?>" class="regular-text" />
                 </td>
             </tr>
+            <tr>
+                <th scope="row">
+                    <label>
+                        <input type="checkbox" name="use_custom_email_template" id="use_custom_email_template" value="1" <?php checked($use_custom_email_template, '1'); ?> />
+                        <?php echo esc_html__( 'Use Custom Template', 'mksddn-forms-handler' ); ?>
+                    </label>
+                </th>
+                <td>
+                    <p class="description"><?php echo esc_html__( 'Enable custom template for Email notifications', 'mksddn-forms-handler' ); ?></p>
+                </td>
+            </tr>
+            <tr class="mksddn-email-template-row" style="<?php echo $use_custom_email_template ? '' : 'display: none;'; ?>"<?php echo !empty($default_email_template) ? ' data-default-template="' . esc_attr($default_email_template) . '"' : ''; ?>>
+                <th scope="row"><label for="email_template"><?php echo esc_html__( 'Email Template', 'mksddn-forms-handler' ); ?></label></th>
+                <td>
+                    <textarea name="email_template" id="email_template" rows="15" cols="50" class="large-text code"><?php echo esc_textarea($email_template); ?></textarea>
+                    <p class="description">
+                        <?php echo esc_html__( 'Custom template for Email notifications. Use placeholders:', 'mksddn-forms-handler' ); ?><br>
+                        <strong><?php echo esc_html__( 'System placeholders:', 'mksddn-forms-handler' ); ?></strong><br>
+                        <code>{form_title}</code> - <?php echo esc_html__( 'Form title', 'mksddn-forms-handler' ); ?><br>
+                        <code>{date}</code> - <?php echo esc_html__( 'Date (d.m.Y)', 'mksddn-forms-handler' ); ?><br>
+                        <code>{time}</code> - <?php echo esc_html__( 'Time (H:i:s)', 'mksddn-forms-handler' ); ?><br>
+                        <code>{datetime}</code> - <?php echo esc_html__( 'Date and time (d.m.Y H:i:s)', 'mksddn-forms-handler' ); ?><br>
+                        <code>{page_url}</code> - <?php echo esc_html__( 'Page URL', 'mksddn-forms-handler' ); ?><br>
+                        <strong><?php echo esc_html__( 'Field placeholders:', 'mksddn-forms-handler' ); ?></strong><br>
+                        <code>{field:field_name}</code> - <?php echo esc_html__( 'Field value (replace field_name with actual field name)', 'mksddn-forms-handler' ); ?><br>
+                        <code>{field_label:field_name}</code> - <?php echo esc_html__( 'Field label (replace field_name with actual field name)', 'mksddn-forms-handler' ); ?><br>
+                    </p>
+                </td>
+            </tr>
         </table>
 
         <h3><?php echo esc_html__( 'User Reply Email', 'mksddn-forms-handler' ); ?></h3>

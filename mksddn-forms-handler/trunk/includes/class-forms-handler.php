@@ -789,7 +789,8 @@ class FormsHandler {
                 $filtered_form_data, 
                 $form_config['form_title'],
                 $email_attachments,
-                $form_config['fields_config']
+                $form_config['fields_config'],
+                $form_config['use_custom_email_template'] ? $form_config['email_template'] : ''
             );
             $delivery_results['email']['success'] = !is_wp_error($email_result);
             if (is_wp_error($email_result)) {
@@ -949,6 +950,8 @@ class FormsHandler {
             'send_to_telegram' => $get_meta('_send_to_telegram'),
             'telegram_bot_token' => $get_meta('_telegram_bot_token'),
             'telegram_chat_ids' => $get_meta('_telegram_chat_ids'),
+            'use_custom_email_template' => $get_meta('_use_custom_email_template'),
+            'email_template' => $get_meta('_email_template'),
             'use_custom_telegram_template' => $get_meta('_use_custom_telegram_template'),
             'telegram_template' => $get_meta('_telegram_template'),
             'send_to_sheets' => $get_meta('_send_to_sheets'),
@@ -1117,6 +1120,9 @@ class FormsHandler {
         
         // Primitive types: sanitize strings, keep numbers and booleans
         if (is_string($value)) {
+            if (($field_config['type'] ?? '') === 'textarea') {
+                return sanitize_textarea_field($value);
+            }
             return sanitize_text_field($value);
         }
         
@@ -1624,7 +1630,7 @@ class FormsHandler {
     /**
      * Prepare and send email
      */
-    private function prepare_and_send_email($recipients, ?string $bcc_recipient, $subject, \WP_Error|array $form_data, $form_title, array $attachments = [], $fields_config = null): \WP_Error|bool {
+    private function prepare_and_send_email($recipients, ?string $bcc_recipient, $subject, \WP_Error|array $form_data, $form_title, array $attachments = [], $fields_config = null, string $template = ''): \WP_Error|bool {
         $recipients_array = array_map('trim', explode(',', (string)$recipients));
 
         // Validate email addresses
@@ -1642,7 +1648,13 @@ class FormsHandler {
         }
 
         // Form email body
-        $body = $this->build_email_body($form_data, $form_title, $fields_config);
+        $body = '';
+        if (trim($template) !== '') {
+            $body = TemplateParser::parse_for_email(esc_html($template), $form_data, $form_title, $fields_config, '');
+        }
+        $body = trim($body) === ''
+            ? $this->build_email_body($form_data, $form_title, $fields_config)
+            : nl2br($body);
 
         // Set headers
         $headers = ['Content-Type: text/html; charset=UTF-8'];

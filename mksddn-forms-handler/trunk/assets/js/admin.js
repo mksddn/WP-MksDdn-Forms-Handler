@@ -46,7 +46,7 @@
             });
             
             // Telegram custom template toggle
-            $(document).on('change', '#use_custom_telegram_template', this.toggleTelegramTemplate);
+            $(document).on('change', '#use_custom_telegram_template, #use_custom_email_template', this.toggleNotificationTemplate);
             
             // User reply email settings
             $(document).on('change', '#send_user_reply', this.toggleUserReplySettings);
@@ -57,7 +57,7 @@
             $(document).on('change', '#trusted_origins_mode', this.toggleTrustedOriginsSettings);
             
             // Initialize telegram template visibility on page load
-            this.initTelegramTemplate();
+            $('#use_custom_telegram_template').each(this.toggleNotificationTemplate);
             this.initUserReplyEmail();
             this.toggleTrustedOriginsSettings();
         },
@@ -431,51 +431,14 @@
             }, 3000);
         },
 
-        /**
-         * Toggle Telegram template field visibility
-         */
-        toggleTelegramTemplate: function() {
-            var $checkbox = $(this);
-            var $templateRow = $('.mksddn-telegram-template-row');
-            
-            if ($checkbox.is(':checked')) {
-                $templateRow.slideDown();
-                
-                    // If template is empty, populate with default template from data attribute
-                    var $templateField = $('#telegram_template');
-                    if (!$templateField.val() || $templateField.val().trim() === '') {
-                        var defaultTemplate = $templateRow.data('default-template');
-                        if (defaultTemplate) {
-                            $templateField.val(defaultTemplate);
-                        }
-                    }
-            } else {
-                $templateRow.slideUp();
-            }
-        },
+        toggleNotificationTemplate: function() {
+            var $row = $(this).closest('tr').next();
+            var enabled = this.checked;
+            $row.toggle(enabled);
 
-        /**
-         * Initialize Telegram template visibility on page load
-         */
-        initTelegramTemplate: function() {
-            var $checkbox = $('#use_custom_telegram_template');
-            if ($checkbox.length) {
-                // Set initial visibility state
-                var $templateRow = $('.mksddn-telegram-template-row');
-                if ($checkbox.is(':checked')) {
-                    $templateRow.show();
-                    
-                    // If template is empty, populate with default template from data attribute
-                    var $templateField = $('#telegram_template');
-                    if (!$templateField.val() || $templateField.val().trim() === '') {
-                        var defaultTemplate = $templateRow.data('default-template');
-                        if (defaultTemplate) {
-                            $templateField.val(defaultTemplate);
-                        }
-                    }
-                } else {
-                    $templateRow.hide();
-                }
+            var $field = $row.find('textarea');
+            if (enabled && !$field.val().trim()) {
+                $field.val($row.attr('data-default-template') || '');
             }
         },
 

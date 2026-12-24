@@ -91,6 +91,9 @@ class MetaBoxes {
         $telegram_bot_token = get_post_meta($post->ID, '_telegram_bot_token', true);
         $telegram_chat_ids = get_post_meta($post->ID, '_telegram_chat_ids', true);
         $send_to_telegram = get_post_meta($post->ID, '_send_to_telegram', true);
+        $use_custom_email_template = get_post_meta($post->ID, '_use_custom_email_template', true);
+        $email_template = get_post_meta($post->ID, '_email_template', true);
+
         $use_custom_telegram_template = get_post_meta($post->ID, '_use_custom_telegram_template', true);
         $telegram_template = get_post_meta($post->ID, '_telegram_template', true);
         
@@ -201,6 +204,8 @@ class MetaBoxes {
                 ],
             ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
         }
+
+        $default_email_template = TemplateParser::get_default_email_template($fields_config);
 
         // Show error notification if invalid JSON
         if ($json_error) {
@@ -419,6 +424,12 @@ class MetaBoxes {
 
         if (isset($_POST['telegram_chat_ids'])) {
             update_post_meta($post_id, '_telegram_chat_ids', sanitize_text_field( wp_unslash($_POST['telegram_chat_ids']) ));
+        }
+
+        update_post_meta($post_id, '_use_custom_email_template', isset($_POST['use_custom_email_template']) ? '1' : '0');
+        if (isset($_POST['email_template'])) {
+            $template = sanitize_textarea_field(wp_unslash($_POST['email_template']));
+            update_post_meta($post_id, '_email_template', wp_slash($template));
         }
 
         if (isset($_POST['use_custom_telegram_template'])) {

@@ -2,9 +2,9 @@
 Contributors: mksddn
 Tags: forms, telegram, google-sheets, rest-api, form-handler
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.7.0
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -613,6 +613,9 @@ This plugin can connect to external services when explicitly enabled in a form's
 
 == Upgrade Notice ==
 
+= 2.8.0 =
+Enable Use Custom Template in a form’s email settings to customize notifications sent to form recipients. Existing forms use the standard table by default.
+
 = 2.7.0 =
 New feature: Spam Protection — optional global rate limit, bot heuristics, and Cloudflare Turnstile. All opt-in by default; enable under Forms → Spam Protection and per-form Advanced settings. Recommended update if your forms receive bot spam.
 
@@ -665,6 +668,11 @@ Security update: Fixed URL escaping in template examples. Recommended update for
 New feature: Template functions for custom forms integration. Bug fix: Improved Telegram message formatting. Fully backward compatible.
 
 == Changelog ==
+
+= 2.8.0 =
+* Feature: Custom email notification templates per form with field placeholders and line breaks
+* Feature: Generate a starter template from the form fields and preserve edits when the template is disabled
+* Fix: Preserve line breaks in submitted textarea values during sanitization
 
 = 2.7.0 =
 * Feature: Spam Protection settings page (Forms → Spam Protection) — global rate limit, heuristics master switch, Turnstile keys

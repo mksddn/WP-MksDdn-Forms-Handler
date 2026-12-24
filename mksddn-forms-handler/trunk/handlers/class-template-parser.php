@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Parses template placeholders for Telegram notifications
+ * Parses template placeholders for notifications and user replies
  */
 class TemplateParser {
     use TelegramFormatterTrait;
@@ -66,7 +66,7 @@ class TemplateParser {
      * @param string|null $fields_config Fields configuration JSON
      * @return string Parsed template
      */
-    public static function parse_for_email($template, $form_data, $form_title, $fields_config = null): string {
+    public static function parse_for_email($template, $form_data, $form_title, $fields_config = null, ?string $fallback = null): string {
         $max_size = (int) apply_filters('mksddn_fh_max_html_template_size', 102400);
         if (strlen($template) > $max_size) {
             if (defined('WP_DEBUG') && WP_DEBUG) {
@@ -77,7 +77,7 @@ class TemplateParser {
                     $max_size
                 ));
             }
-            return self::get_default_user_reply_template();
+            return $fallback ?? self::get_default_user_reply_template();
         }
 
         return self::replace_placeholders(
@@ -228,6 +228,20 @@ class TemplateParser {
         $template .= '🕐 <b>' . __('Time:', 'mksddn-forms-handler') . '</b> {datetime}' . "\n\n";
         $template .= '<b>' . __('Form Data:', 'mksddn-forms-handler') . "</b>\n";
         
+        $template .= self::get_field_lines($fields_config, '• <b>', '</b>');
+        $template .= "\n🔗 <b>" . __('Page URL:', 'mksddn-forms-handler') . '</b> {page_url}';
+
+        return $template;
+    }
+
+    public static function get_default_email_template($fields_config = null): string {
+        return __('New Form Submission', 'mksddn-forms-handler') . "\n{form_title}\n\n"
+            . self::get_field_lines($fields_config)
+            . "\n{datetime}";
+    }
+
+    private static function get_field_lines($fields_config, string $prefix = '', string $suffix = ''): string {
+        $template = '';
         if ($fields_config) {
             $fields = json_decode((string)$fields_config, true);
             
@@ -239,18 +253,14 @@ class TemplateParser {
             } elseif (is_array($fields)) {
                 foreach ($fields as $field) {
                     if (isset($field['name'])) {
-                        $field_label = $field['notification_label'] ?? $field['label'] ?? $field['name'];
                         $field_name = $field['name'];
-                        $template .= "• <b>{field_label:{$field_name}}:</b> {field:{$field_name}}\n";
+                        $template .= "{$prefix}{field_label:{$field_name}}:{$suffix} {field:{$field_name}}\n";
                     }
                 }
             }
         } else {
-            $template .= "• <b>{field_label:field_name}:</b> {field:field_name}\n";
+            $template .= "{$prefix}{field_label:field_name}:{$suffix} {field:field_name}\n";
         }
-        
-        $template .= "\n🔗 <b>" . __('Page URL:', 'mksddn-forms-handler') . '</b> {page_url}';
-        
         return $template;
     }
 }
